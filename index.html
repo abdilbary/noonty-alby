@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محمد ❤️ نور</title>
+
+<style>
+body{
+margin:0;
+font-family:tahoma;
+background:radial-gradient(circle at top,#2b0000,#000);
+color:#fff;
+overflow:hidden;
+text-align:center;
+}
+
+/* loader */
+#loader{
+position:fixed;
+inset:0;
+background:#000;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:99999;
+font-size:22px;
+animation:fadeOut 2s ease forwards;
+animation-delay:2s;
+}
+@keyframes fadeOut{
+to{opacity:0;visibility:hidden}
+}
+
+/* background glow */
+.glow{
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle,#ff000040,transparent 60%);
+animation:move 6s infinite alternate;
+z-index:-1;
+}
+@keyframes move{
+from{transform:scale(1)}
+to{transform:scale(1.3)}
+}
+
+/* header */
+header{
+padding:25px 10px;
+}
+
+h1{
+font-size:40px;
+text-shadow:0 0 25px red;
+margin:0;
+}
+
+/* cards */
+.card{
+background:rgba(255,255,255,.07);
+margin:12px auto;
+padding:18px;
+border-radius:18px;
+max-width:700px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 20px rgba(255,0,0,.3);
+}
+
+/* typing */
+#typing{
+min-height:70px;
+font-size:18px;
+line-height:1.7;
+}
+
+/* glowing word */
+#famous{
+font-size:24px;
+color:#ff4d4d;
+text-shadow:0 0 15px red;
+animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+from{text-shadow:0 0 5px red}
+to{text-shadow:0 0 25px red}
+}
+
+/* floating text */
+.float{
+position:fixed;
+bottom:-40px;
+font-size:18px;
+color:pink;
+animation:rise 6s linear forwards;
+}
+@keyframes rise{
+to{transform:translateY(-120vh);opacity:0}
+}
+
+/* hearts */
+.heart{
+position:fixed;
+top:-20px;
+font-size:18px;
+animation:fall 6s linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(120vh);opacity:0}
+}
+
+/* big love */
+#bigLove{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+font-size:40px;
+color:red;
+text-shadow:0 0 25px red;
+transition:.4s;
+z-index:9999;
+}
+
+/* flash */
+#flash{
+position:fixed;
+inset:0;
+background:white;
+opacity:0;
+z-index:9999;
+pointer-events:none;
+}
+
+/* buttons */
+button{
+padding:12px 20px;
+border:none;
+border-radius:25px;
+background:red;
+color:#fff;
+cursor:pointer;
+margin:8px;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 15px red;
+}
+
+/* modal */
+#modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.85);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:99999;
+}
+
+.box{
+background:#1a0000;
+padding:25px;
+border-radius:15px;
+width:300px;
+box-shadow:0 0 25px red;
+}
+
+input{
+padding:10px;
+width:80%;
+border:none;
+border-radius:10px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div id="loader">Loading Love ❤️...</div>
+
+<div id="flash"></div>
+<div id="bigLove">I LOVE YOU ❤️</div>
+
+<header>
+<h1>محمد ❤️ نور</h1>
+<p>قصة حب مش شبه أي قصة… دي حياة اتغيرت ❤️</p>
+</header>
+
+<div class="card">
+<h2>💖 أشهر كلمة</h2>
+<div id="famous">بحبك ❤️</div>
+</div>
+
+<div class="card">
+<h2>💞 أيام الحب</h2>
+<p id="days"></p>
+</div>
+
+<div class="card">
+<h2>💌 رسالة من القلب</h2>
+<p id="typing"></p>
+</div>
+
+<div class="card">
+<h2>❤️ كلام حب</h2>
+<p>
+من يوم ما دخلتي حياتي وأنا بقيت شخص تاني ❤️  
+إنتي مش مجرد حب… إنتي راحة، أمان، وسبب إني أبقى أحسن ❤️  
+كل لحظة معاكِ بقت حياة تانية أحلى من أي حاجة ❤️
+</p>
+</div>
+
+<div class="card">
+<button onclick="loveExplosion()">❤️ قلوب</button>
+<button onclick="loveButton()">I LOVE YOU 💥</button>
+<button onclick="openModal()">سر 🔒</button>
+</div>
+
+<!-- modal -->
+<div id="modal">
+<div class="box">
+<h3>اكتب كلمة السر</h3>
+<input type="password" id="pass">
+<br><br>
+<button onclick="check()">فتح ❤️</button>
+<p id="msg"></p>
+<br>
+<button onclick="closeModal()">إغلاق</button>
+</div>
+</div>
+
+<script>
+
+/* days */
+const start=new Date('2025-09-01');
+const now=new Date();
+const diff=Math.floor((now-start)/(1000*60*60*24));
+document.getElementById("days").innerText=diff+" يوم حب ❤️";
+
+/* typing */
+const text="يا نور… إنتي مش بس حبيبتي، إنتي أحسن حاجة حصلتلي ❤️ إنتي غيرتيني وخليتيني أبقى إنسان أحسن.";
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text[i];
+i++;
+setTimeout(type,40);
+}
+}
+type();
+
+/* floating words */
+const words=["بحبك ❤️","وحشتيني","إنتي حياتي","نور عيني","أجمل صدفة"];
+setInterval(()=>{
+let d=document.createElement("div");
+d.className="float";
+d.innerText=words[Math.floor(Math.random()*words.length)];
+d.style.left=Math.random()*100+"vw";
+document.body.appendChild(d);
+setTimeout(()=>d.remove(),6000);
+},600);
+
+/* hearts */
+function heart(){
+let h=document.createElement("div");
+h.className="heart";
+h.innerText="❤️";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+}
+
+/* explosion */
+function loveExplosion(){
+for(let i=0;i<30;i++){
+setTimeout(heart,i*50);
+}
+}
+
+/* big button */
+function loveButton(){
+
+document.getElementById("flash").style.opacity="1";
+
+let big=document.getElementById("bigLove");
+big.style.transform="translate(-50%,-50%) scale(1)";
+
+for(let i=0;i<80;i++){
+setTimeout(heart,i*20);
+}
+
+setTimeout(()=>{
+document.getElementById("flash").style.opacity="0";
+big.style.transform="translate(-50%,-50%) scale(0)";
+},1200);
+}
+
+/* modal */
+function openModal(){
+document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+/* password */
+function check(){
+let p=document.getElementById("pass").value;
+if(p=="1234"){
+document.getElementById("msg").innerText="أنا كل يوم بختارك ❤️";
+}else{
+document.getElementById("msg").innerText="غلط 😏";
+}
+}
+
+</script>
+
+</body>
+</html>
